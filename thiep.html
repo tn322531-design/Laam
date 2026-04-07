@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiệp mời kỷ yếu</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f5eee6, #fffaf5);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .card {
+      width: 420px;
+      padding: 32px 28px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,215,180,0.7), transparent 70%);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,230,200,0.7), transparent 70%);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    h2 {
+      font-size: 15px;
+      color: #8a6d5a;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      letter-spacing: 0.5px;
+    }
+
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 44px;
+      color: #c89b7b;
+      margin: 8px 0;
+    }
+
+    .name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 52px;
+      color: #a67c5b;
+      margin-bottom: 12px;
+    }
+
+    .month {
+      font-size: 16px;
+      color: #8a6d5a;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      font-family: "Times New Roman", serif;
+      font-weight: bold;
+    }
+
+    /* DATE LAYOUT FIX */
+    .date-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      margin: 25px 0;
+      text-align: center;
+      gap: 5px;
+    }
+
+    /* Force equal height like a ruler */
+    .date-box > * {
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .date-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #8a6d5a;
+      font-size: 15px;
+      line-height: 1.4;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .year {
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .big-date {
+      font-size: 52px;
+      font-weight: 600;
+      color: #a67c5b;
+      line-height: 1;
+      font-family: 'Playfair Display', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time {
+      font-size: 15px;
+    }
+
+    .info {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #7a5c4a;
+      line-height: 1.7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info .row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .info .row span:last-child {
+      font-family: "Times New Roman", serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .info .row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #9b7b67;
+      font-style: italic;
+      line-height: 1.6;
+      font-family: 'Playfair Display', serif;
+      font-weight: normal;
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #ffe9cc;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff2dd;
+      animation: float 4s infinite ease-in-out;
+    }
+
+    .sparkle:nth-child(1) { top: 15%; left: 12%; }
+    .sparkle:nth-child(2) { top: 75%; left: 85%; }
+    .sparkle:nth-child(3) { top: 45%; left: 55%; }
+    .sparkle:nth-child(4) { top: 30%; left: 80%; }
+    .sparkle:nth-child(5) { top: 80%; left: 20%; }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { transform: translateY(-12px) scale(1.3); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <h2>TRÂN TRỌNG KÍNH MỜI:<br>GIA ĐÌNH, THẦY CÔ, BẠN BÈ</h2>
+
+    <div class="title">Kỷ yếu của</div>
+    <div class="name">Hải Lâm</div>
+
+    <div class="month"><span>THÁNG</span><span>4</span></div>
+
+    <div class="date-box">
+      <div class="date-col">
+        CHỦ NHẬT
+        <div class="year">2026</div>
+      </div>
+
+      <div class="big-date">12</div>
+
+      <div class="date-col">
+        <div class="time">10h - 11h30</div>
+        SÁNG
+      </div>
+    </div>
+
+    <div class="info">
+      Tại trường THPT Chuyên Lê Quý Đôn<br>
+      Lớp 12 Lý 1<br>
+      <div class="row"><span>SĐT:</span><span>0343026743</span></div>
+    </div>
+
+    <div class="footer">
+      Sự góp mặt của mọi người là món quà lớn nhất 🤍<br>
+      Hãy cùng nhau lưu giữ những kỉ niệm đẹp.
+    </div>
+
+  </div>
+
+</body>
+</html>
